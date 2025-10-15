@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Api-Start-EF-Task")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+43ed65f1ef5df51a4bfb24fb60d7b1e61a5e9c73")]
 [assembly: System.Reflection.AssemblyProductAttribute("Api-Start-EF-Task")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Api-Start-EF-Task")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

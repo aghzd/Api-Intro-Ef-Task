@@ -1,4 +1,6 @@
 using Api_Start_EF_Task.Data;
+using Api_Start_EF_Task.Services;
+using Api_Start_EF_Task.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System;
 
@@ -14,6 +16,9 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
+
+builder.Services.AddScoped<IStudentService, StudentService>();
+builder.Services.AddScoped<IBookService, BookService>();
 
 var app = builder.Build();
 

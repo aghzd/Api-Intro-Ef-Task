@@ -1,5 +1,7 @@
 ﻿using Api_Start_EF_Task.Data;
+using Api_Start_EF_Task.DTOs.Student;
 using Api_Start_EF_Task.Models;
+using Api_Start_EF_Task.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,38 +12,31 @@ namespace Api_Start_EF_Task.Controllers.Client
     [ApiController]
     public class StudentController : ControllerBase
     {
-        private readonly AppDbContext _context;
-        public StudentController(AppDbContext context)
+        private readonly IStudentService _studentService;
+        public StudentController(IStudentService studentService)
         {
-            _context = context;
+            _studentService = studentService;
         }
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var response = await _context.Students.ToListAsync();
+            var response = await _studentService.GetAllAsync();
+            if (response == null) return NotFound();
             return Ok(response);
         }
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] Student request)
-        {
-            await _context.Students.AddAsync(request);
-            await _context.SaveChangesAsync();
-            return Ok();
-        }
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete([FromRoute] int id) 
-        {
-            var student = await _context.Students.FindAsync(id);
-            if (student == null) return NotFound();
-            _context.Students.Remove(student);
-            await _context.SaveChangesAsync();
-            return Ok();
-        }
+       
         [HttpGet]
-        public async Task<IActionResult> Search([FromQuery] string search , [FromQuery] int? age)
+        public async Task<IActionResult> Search([FromQuery] string search)
         {
-            var response = await _context.Students.Where(s => s.FullName.Contains(search) && s.Age>age)
-                                              .ToListAsync();
+            var response = await _studentService.SearchAsync(search);
+            if (response == null) return NotFound();
+            return Ok(response);
+        }
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById([FromRoute] int id)
+        {
+           var response = await _studentService.GetByIdAsync(id);
+            if (response == null) return NotFound();
             return Ok(response);
         }
     }

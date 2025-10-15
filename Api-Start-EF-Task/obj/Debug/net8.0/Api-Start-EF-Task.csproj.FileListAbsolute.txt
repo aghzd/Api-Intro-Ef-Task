@@ -134,3 +134,4 @@ C:\Users\user\Desktop\PB104\API\Api-Start-EF-Task\Api-Start-EF-Task\bin\Debug\ne
 C:\Users\user\Desktop\PB104\API\Api-Start-EF-Task\Api-Start-EF-Task\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
 C:\Users\user\Desktop\PB104\API\Api-Start-EF-Task\Api-Start-EF-Task\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
 C:\Users\user\Desktop\PB104\API\Api-Start-EF-Task\Api-Start-EF-Task\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\user\Desktop\PB104\API\Api-Start-EF-Task\Api-Start-EF-Task\obj\Debug\net8.0\Api-Start-EF-Task.sourcelink.json
